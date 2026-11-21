@@ -1,0 +1,146 @@
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 19px;
+  width: 2px;
+  content: "";
+  background: linear-gradient(
+    180deg,
+    var(--mantine-color-blue-5),
+    var(--mantine-color-blue-1)
+  );
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: draw-timeline 900ms 120ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: reveal-step 480ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+.item:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.item:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+.marker {
+  z-index: 1;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--mantine-color-blue-2);
+  border-radius: 50%;
+  background: var(--mantine-color-white);
+  box-shadow: 0 0 0 6px var(--mantine-color-gray-0);
+  color: var(--mantine-color-blue-7);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepCard {
+  height: 100%;
+  border-color: var(--mantine-color-gray-3);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.stepCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--mantine-color-blue-3);
+  box-shadow: 0 12px 28px rgb(8 43 85 / 8%);
+}
+
+.stepLabel {
+  color: var(--mantine-color-blue-6);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 48em) {
+  .timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .timeline::before {
+    top: 19px;
+    right: 16.666%;
+    bottom: auto;
+    left: 16.666%;
+    width: auto;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation-name: draw-timeline-horizontal;
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 0;
+  }
+
+  .marker {
+    margin-inline: auto;
+    box-shadow: 0 0 0 7px var(--mantine-color-gray-0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline::before,
+  .item {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .stepCard {
+    transition: none;
+  }
+}
+
+@keyframes draw-timeline {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes draw-timeline-horizontal {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes reveal-step {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -6,3 +6,122 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum CarFuelType {
+  GASOLINE
+  DIESEL
+  ELECTRIC
+  HYBRID
+  OTHER
+}
+
+enum CarTransmission {
+  AUTOMATIC
+  MANUAL
+  OTHER
+}
+
+enum NewsArticleStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String?
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(USER)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
+  newsArticles NewsArticle[]
+
+  @@index([role])
+}
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?   @db.VarChar(500)
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+  cars        Car[]
+
+  @@index([isActive])
+  @@index([deletedAt])
+}
+
+model Car {
+  id           Int             @id @default(autoincrement())
+  brand        String          @db.VarChar(80)
+  model        String          @db.VarChar(120)
+  seatCount    Int
+  modelYear    Int
+  fuelType     CarFuelType
+  transmission CarTransmission
+  mileageKm    Int?
+  dailyPrice   Int?
+  description  String?         @db.Text
+  isActive     Boolean         @default(true)
+  isFeatured   Boolean         @default(false)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  deletedAt    DateTime?
+  categories   Category[]
+  images       CarImage[]
+
+  @@index([brand])
+  @@index([seatCount])
+  @@index([isActive, deletedAt])
+  @@index([createdAt])
+}
+
+model CarImage {
+  id        Int      @id @default(autoincrement())
+  carId     Int
+  url       String   @db.VarChar(2048)
+  publicId  String?  @db.VarChar(255)
+  altText   String?  @db.VarChar(200)
+  sortOrder Int      @default(0)
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+  car       Car      @relation(fields: [carId], references: [id], onDelete: Cascade)
+
+  @@unique([carId, sortOrder])
+  @@index([carId, isPrimary])
+}
+
+model NewsArticle {
+  id             Int               @id @default(autoincrement())
+  title          String            @db.VarChar(180)
+  slug           String            @unique @db.VarChar(200)
+  excerpt        String            @db.VarChar(320)
+  category       String            @db.VarChar(80)
+  content        Json
+  coverImageUrl  String?           @db.VarChar(2048)
+  coverImagePublicId String?       @db.VarChar(255)
+  coverImageAlt  String?           @db.VarChar(200)
+  status         NewsArticleStatus @default(DRAFT)
+  isFeatured     Boolean           @default(false)
+  publishedAt    DateTime?
+  authorId       Int?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  deletedAt      DateTime?
+  author         User?             @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([status, publishedAt])
+  @@index([category, status, publishedAt])
+  @@index([isFeatured, status, publishedAt])
+  @@index([deletedAt])
+  @@index([authorId])
+}

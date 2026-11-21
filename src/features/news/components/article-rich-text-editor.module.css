@@ -1,0 +1,52 @@
+.editor :global(.tiptap) {
+  min-height: clamp(240px, 50vh, 360px);
+  padding: clamp(14px, 4vw, 24px);
+  outline: none;
+  color: var(--mantine-color-dark-7);
+  font-size: var(--mantine-font-size-md);
+  line-height: 1.85;
+}
+
+.editor :global(.tiptap > * + *) {
+  margin-top: 1em;
+}
+
+.editor :global(.tiptap h2),
+.editor :global(.tiptap h3) {
+  color: var(--mantine-color-blue-9);
+  line-height: 1.35;
+}
+
+.editor :global(.tiptap h2) {
+  font-size: 1.5rem;
+}
+
+.editor :global(.tiptap h3) {
+  font-size: 1.2rem;
+}
+
+.editor :global(.tiptap ul),
+.editor :global(.tiptap ol) {
+  padding-left: 1.5rem;
+}
+
+.editor :global(.tiptap blockquote) {
+  margin-left: 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--mantine-color-blue-5);
+  background: var(--mantine-color-blue-0);
+  color: var(--mantine-color-gray-7);
+}
+
+.editor :global(.tiptap a) {
+  color: var(--mantine-color-blue-7);
+  text-decoration: underline;
+}
+
+.editor :global(.tiptap p.is-editor-empty:first-child::before) {
+  float: left;
+  height: 0;
+  color: var(--mantine-color-gray-5);
+  content: attr(data-placeholder);
+  pointer-events: none;
+}

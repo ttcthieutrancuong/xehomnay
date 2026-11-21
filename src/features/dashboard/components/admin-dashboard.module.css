@@ -1,0 +1,130 @@
+.dashboard {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.metric {
+  height: 100%;
+  border-color: var(--mantine-color-gray-3);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.metric:hover {
+  border-color: var(--mantine-color-blue-3);
+  box-shadow: 0 10px 28px rgb(21 53 88 / 8%);
+  transform: translateY(-2px);
+}
+
+.metricValue {
+  color: var(--mantine-color-blue-9);
+  font-size: clamp(1.65rem, 2.2vw, 2rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.panel {
+  min-width: 0;
+  height: 100%;
+  border-color: var(--mantine-color-gray-3);
+}
+
+.primaryGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.8fr);
+  align-items: stretch;
+  gap: var(--mantine-spacing-md);
+}
+
+.legendDot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.chartScroll {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: 250px;
+  overflow: visible;
+}
+
+.gridLine {
+  stroke: var(--mantine-color-gray-3);
+  stroke-dasharray: 4 6;
+  stroke-width: 1;
+}
+
+.axisLabel,
+.dayLabel {
+  fill: var(--mantine-color-gray-6);
+  font-family: var(--mantine-font-family);
+  font-size: 11px;
+}
+
+.bar {
+  transition: opacity 140ms ease;
+}
+
+.bar:hover {
+  opacity: 0.72;
+}
+
+.recentRow {
+  min-height: 64px;
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+}
+
+.recentRow:last-child {
+  border-bottom: 0;
+}
+
+.recentLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.recentLink:hover .recentTitle {
+  color: var(--mantine-color-blue-7);
+}
+
+.recentTitle {
+  color: var(--mantine-color-blue-9);
+  transition: color 140ms ease;
+}
+
+@media (max-width: 75em) {
+  .primaryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 30em) {
+  .chart {
+    width: 560px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metric,
+  .bar,
+  .recentTitle {
+    transition: none;
+  }
+
+  .metric:hover {
+    transform: none;
+  }
+}

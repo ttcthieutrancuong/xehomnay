@@ -1,0 +1,33 @@
+.header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+  background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(14px) saturate(1.2);
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.header[data-scrolled] {
+  border-bottom-color: rgb(226 232 240 / 72%);
+  background: rgb(255 255 255 / 82%);
+  box-shadow: 0 8px 24px rgb(8 43 85 / 7%);
+  backdrop-filter: blur(20px) saturate(1.35);
+}
+
+.drawerNav {
+  scrollbar-width: none;
+}
+
+.drawerNav::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+}

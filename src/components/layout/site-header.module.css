@@ -1,0 +1,7 @@
+.drawerNav {
+  scrollbar-width: none;
+}
+
+.drawerNav::-webkit-scrollbar {
+  display: none;
+}
